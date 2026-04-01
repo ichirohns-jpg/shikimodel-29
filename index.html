@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>住まいと暮らしチェック｜志木モデル</title>
+<style>
+  :root { --main: #2f6b56; --yt: #ff0000; --line: #06c755; }
+  body { background: #f4f7f5; font-family: sans-serif; margin: 0; padding: 20px; color: #333; }
+  .card { background: #fff; border-radius: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); padding: 20px; max-width: 500px; margin: auto; }
+  .btn { display: block; width: 100%; border: none; border-radius: 10px; padding: 15px; font-size: 1.1rem; font-weight: bold; cursor: pointer; text-decoration: none; margin-bottom: 10px; text-align: center; }
+  .btn-start { background: var(--main); color: #fff; }
+  .btn-yes { background: #e63946; color: #fff; }
+  .btn-no { background: #a0a0a0; color: #fff; }
+  .btn-yt { background: var(--yt); color: #fff; }
+  .btn-line { background: var(--line); color: #fff; }
+  .ai-box { border: 2px solid var(--main); border-radius: 10px; padding: 15px; margin: 15px 0; background: #fff; }
+  .v-link { display: block; background: #f8f9fa; border: 1px solid #ddd; padding: 10px; margin-bottom: 5px; text-decoration: none; color: #333; border-radius: 5px; }
+</style>
+</head>
+<body>
+<div id="app" class="card">
+  <h1 style="color:var(--main); font-size:1.4rem; text-align:center;">志木モデル DXチェック</h1>
+  <p>読み込み中...</p>
+</div>
+
+<script>
+// 設定
+const GAS_URL = "https://script.google.com/macros/s/AKfycbw5E1wt0PB3bYwOLta2S4DZeXBkma6CPClA3QqW-81rop4iWyRm87eL8O27V_1nwAHxhg/exec";
+const YT_CH = "https://www.youtube.com/@%E5%BF%97%E6%9C%A8%E3%83%A2%E3%83%87%E3%83%AB";
+const LINE_URL = "https://lin.ee/kf5lGQ5";
+
+[span_3](start_span)[span_4](start_span)// 設計図[span_3](end_span)[span_4](end_span) に基づく全30問
+const questions = [
+  ["house","住宅","庭の手入れを負担に感じる"],["house","住宅","数年使っていない部屋がある"],["house","住宅","家の将来を家族と話していない"],["house","住宅","書類の場所がすぐ分からない"],["house","住宅","あと何年住むかイメージがない"],
+  ["iso","孤立","困りごとを頼める相手がいない"],["iso","孤立","家族との連絡は数か月に一度だ"],["iso","孤立","外出の機会が減っている"],["iso","孤立","誰とも会話をしない日がある"],["iso","孤立","体調不良時に連絡先がない"],
+  ["life","機能","買い物袋を持つのが疲れる"],["life","機能","家の作りが不便に感じる"],["life","機能","ゴミ出しや掃除が面倒になった"],["life","機能","家の修繕を後回しにしている"],["life","機能","家の中で過ごす時間が長くなった"],
+  ["health","健康","疲れが取れにくい"],["health","健康","食事を簡単に済ませがちだ"],["health","健康","物忘れが増えた"],["health","健康","外出や趣味に関心がない"],["health","健康","薬の管理に不安がある"],
+  ["money","お金","支払い管理を負担に感じる"],["money","お金","維持費用が不安だ"],["money","お金","施設入所等の費用の目処がない"],["money","お金","通帳の場所を自分以外知らない"],["money","お金","お金のトラブルが怖い"],
+  ["end","終活","急病時の連絡先を共有していない"],["end","終活","荷物の整理が進んでいない"],["end","終活","希望を書き残していない"],["end","終活","住み続けるかの判断を先送りにした"],["end","終活","相談できる専門家がいない"]
+];
+
+let cur = 0; let ans = [];
+const app = document.getElementById("app");
+
+function start() {
+  app.innerHTML = `<h2 style="text-align:center;">住まいと暮らしチェック</h2><p>30問の質問で、将来の空き家リスクを予測します。</p><button class="btn btn-start" onclick="renderQ()">開始する</button>`;
+}
+
+function renderQ() {
+  if(cur >= questions.length) { result(); return; }
+  app.innerHTML = `<div>${cur+1}/30</div><h3>${questions[cur][2]}</h3><button class="btn btn-yes" onclick="next(1)">はい</button><button class="btn btn-no" onclick="next(0)">いいえ</button>`;
+}
+
+function next(v) { ans[cur]=v; cur++; renderQ(); }
+
+async function result() {
+  app.innerHTML = `<h2>判定中...</h2>`;
+  const total = ans.reduce((a,b)=>a+b,0);
+  
+  [span_5](start_span)// 未来予測[span_5](end_span)
+  const future = total >= 15 ? "10年後に自宅が空き家化するリスクが68%以上に達します。" : "現在は安定していますが、早めの整理を推奨します。";
+  
+  app.innerHTML = `
+    <h1 style="text-align:center;">結果：${total}点</h1>
+    [span_6](start_span)<div class="ai-box"><p><b>AI予測：</b>${future}</p><p>社会福祉士をハブ[span_6](end_span) として、専門家と連携しましょう。</p></div>
+    <h3>おすすめ動画</h3>
+    <a class="v-link" href="https://youtube.com/shorts/CqcBxdelzjg" target="_blank">① 変化は小さいうちに動く理由</a>
+    <a class="btn btn-yt" href="${YT_CH}" target="_blank">公式YouTubeで学ぶ</a>
+    <a class="btn btn-line" href="${LINE_URL}" target="_blank">町内会LINEで相談</a>
+    <button class="btn" style="background:#eee; color:#333;" onclick="location.reload()">もう一度</button>
+  `;
+  
+  // GASに送信
+  fetch(GAS_URL, { method: "POST", body: JSON.stringify({ total, ans }) }).catch(e => console.log(e));
+}
+
+start();
+</script>
+</body>
+</html>
